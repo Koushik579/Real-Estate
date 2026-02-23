@@ -8,7 +8,7 @@
         Subtext: #6B7280 
 
 */
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Playwrite+CO:wght@100..400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Playwrite+CO:wght@100..400&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
 *{
     margin: 0;
     padding: 0;
@@ -16,20 +16,14 @@
 }
 body{
     background-color: #F8F9FA;
-    scroll-snap-type: y mandatory;
 }
-html{
-    scroll-behavior: smooth;
-}
-    
-
 a{
     text-decoration: none;
     font-family: Arial,Regular;
     font-weight: 400;
     font-size: 17px;
     text-transform: uppercase;
-    color: #1e1e2b;
+    color: #3B3B3B;
     transition: color 0.5s ease;
 }
 a:hover{
@@ -48,7 +42,7 @@ a:hover{
   background: transparent;
   border: none;
   padding: 1em 1em;
-  color: #1e1e2b;
+  color: #111827;
   text-transform: uppercase;
   position: relative;
   transition: 0.5s ease;
@@ -142,7 +136,7 @@ a:hover{
     font-family: "Playwrite CO", cursive;
     padding: auto;
     margin-left: 10px;
-    color: #0f0f14;
+    color: #3B3B3B;
 }
 #menuOpen svg{
     cursor: pointer;
@@ -166,13 +160,13 @@ a:hover{
     width:100%;
     left: -100%;
     top:0;
-    z-index: 9;
+    z-index: 21;
 }
 .sideBar{
     position: fixed;
     height: 100vh;
-    width:70%;
-    background-color: #ffedd3;
+    width:60%;
+    background-color: #fdf2e1;
     left: -100%;
     top:0;
     opacity: 0;
@@ -180,7 +174,7 @@ a:hover{
     flex-direction: column;
     justify-content: flex-start;
     transition: left 0.8s ease,opacity 0.8s ease;
-    z-index: 10;
+    z-index: 22;
 }
 .menuClose{
     width: 100%;
@@ -198,7 +192,7 @@ a:hover{
 }
 .sideBar-links a{
     margin-bottom: 15%;
-    color: #1e1e2b;
+    color: #111827;
 }
 #menuOpen{
     padding: 30px;
@@ -233,10 +227,11 @@ a:hover{
     height: 100%;
     object-fit: cover;
     object-position: center;
+    opacity: 0.8;
     z-index: 1;
 }
 .herotxt{
-    background-color: #11182777;
+    /* background-color: #11182759; */
     position: absolute;
     width: 100%;
     height: 100%;
@@ -246,12 +241,15 @@ a:hover{
     z-index: 2;
 }
 .herotxt h1{
-    font-family: "Bodoni Moda SC", serif;
+    font-family: "Libre Bodoni", serif;
     font-size: clamp(70px,15vw,120px);
     font-weight: 200;
     text-align: center;
     line-height: 1.1;
-    color: #d1d1c7;
+    background: #3b3b3b;
+    background: linear-gradient(90deg,rgba(59, 59, 59, 1) 38%, rgba(102, 102, 102, 1) 66%, rgba(140, 137, 137, 1) 89%, rgba(173, 173, 173, 1) 100%);
+    background-clip: text;
+    color: transparent;
 }
 .herobody{
     background-color: #F8F9FA;
@@ -264,83 +262,245 @@ a:hover{
 #listing{
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 60px;
     width: 100%;
-    max-height: 100vh;
-    overflow-y: auto;
-    scroll-snap-type: y proximity;
     padding: 80px 0;
-    scroll-padding-top: 40px;
-    scroll-behavior: smooth;
-
-    scrollbar-width: none;
-    -ms-overflow-style: none;
 }
-
-#listing::-webkit-scrollbar{
-    display: none;
+#listing h1{
+    font-family: "Tinos", serif;
+    font-size: clamp(20px,8vw,55px);
 }
-.list1,.list2,.list3,.list4{
+.list1, .list3{
     display: flex;
-    justify-content: space-between;
+    flex-direction: row;
+    justify-content: center;
     align-items: center;
-    width: 85%;
-    min-height: 100vh;
-    scroll-snap-align: start;
-    margin: 0 auto;
-    scroll-snap-align: center;
+    margin-bottom: 60px;
 }
-.list2,.list4{
-    flex-direction: row-reverse;
-}
-.listxt{
-    width: 45%;
+.list2, .list4{
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 60px;
+}
+.list1 .listimg,
+.list3 .listimg {
+   box-shadow: -29px 23px 15px 0px rgba(0, 0, 0, 0.15);
 }
 
-.listxt h1{
-    font-family: "Bodoni Moda SC", serif;
-    font-size: clamp(32px, 3vw, 48px);
-    color: #111827;
-    font-weight: 300;
-}
-
-.listxt p{
-    font-size: 16px;
-    color: #6B7280;
-    line-height: 1.6;
-    max-width: 400px;
+.list2 .listimg,
+.list4 .listimg {
+   box-shadow: 29px 23px 15px 0px rgba(0, 0, 0, 0.15);
 }
 
 .listimg{
-    width: 50%;
-    height: 500px;
+    border-radius: 15px;
     overflow: hidden;
-    border-radius: 12px;
+    width: 650px;
+    height:440px;
 }
 
 .listimg img{
+    transition: transform 0.8s ease;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-    cursor: pointer;
+    height:100%;
+}
+.listimg img:hover{
+    transform: scale(1.2);
+}
+.listxt{
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 650px;
+    height:440px;
+}
+.listxt p{
+    text-align: left;
+    font-family: "Zalando Sans Expanded", sans-serif;
+}
+.listxt h1{
+    font-family: "Tinos", serif;
+    font-size: clamp(16px,8vw,45px);
+    text-align:left
+}
+.searchlist{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.filters{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.filters p{
+    font-family: "Zalando Sans Expanded", sans-serif;
+    margin-right: 15px;
+}
+.filters input{
+    width: 30%;
+    border-radius: 20px;
+    height: 40px;
+    padding: 15px;
+    border: none;
+    margin-right: 15px;
+    font-family: "Zalando Sans Expanded", sans-serif;
+}
+.filterform{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
-.listimg:hover img{
-    transform: scale(1.05);
+/*==========filter Save Button================*/
+.filterbutton {
+  all: unset;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  position: relative;
+  border-radius: 100em;
+  background-color: rgba(0, 0, 0, 0.75);
+  box-shadow:
+    -0.15em -0.15em 0.15em -0.075em rgba(5, 5, 5, 0.25),
+    0.0375em 0.0375em 0.0675em 0 rgba(5, 5, 5, 0.1);
 }
+
+.filterbutton::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: calc(100% + 0.3em);
+  height: calc(100% + 0.3em);
+  top: -0.15em;
+  left: -0.15em;
+  border-radius: inherit;
+  background: linear-gradient(
+    -135deg,
+    rgba(5, 5, 5, 0.5),
+    transparent 20%,
+    transparent 100%
+  );
+  filter: blur(0.0125em);
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+}
+
+.filterbutton .button-outer {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  transition: box-shadow 300ms ease;
+  will-change: box-shadow;
+  box-shadow:
+    0 0.05em 0.05em -0.01em rgba(5, 5, 5, 1),
+    0 0.01em 0.01em -0.01em rgba(5, 5, 5, 0.5),
+    0.15em 0.3em 0.1em -0.01em rgba(5, 5, 5, 0.25);
+}
+
+.filterbutton:hover .button-outer {
+  box-shadow:
+    0 0 0 0 rgba(5, 5, 5, 1),
+    0 0 0 0 rgba(5, 5, 5, 0.5),
+    0 0 0 0 rgba(5, 5, 5, 0.25);
+}
+
+.button-inner {
+  --inset: 0.035em;
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1em 1.5em;
+  background-image: linear-gradient(
+    135deg,
+    rgba(230, 230, 230, 1),
+    rgba(180, 180, 180, 1)
+  );
+  transition:
+    box-shadow 300ms ease,
+    clip-path 250ms ease,
+    background-image 250ms ease,
+    transform 250ms ease;
+  will-change: box-shadow, clip-path, background-image, transform;
+  overflow: clip;
+  clip-path: inset(0 0 0 0 round 100em);
+  box-shadow:
+        /* 1 */
+    0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    /* 2 */ -0.05em -0.05em 0.05em 0 inset rgba(5, 5, 5, 0.25),
+    /* 3 */ 0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    /* 4 */ 0 0 0.05em 0.2em inset rgba(255, 255, 255, 0.25),
+    /* 5 */ 0.025em 0.05em 0.1em 0 inset rgba(255, 255, 255, 1),
+    /* 6 */ 0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    /* 7 */ -0.075em -0.25em 0.25em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.filterbutton:hover .button-inner {
+  clip-path: inset(
+    clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px)
+      clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) round 100em
+  );
+  box-shadow:
+        /* 1 */
+    0.1em 0.15em 0.05em 0 inset rgba(5, 5, 5, 0.75),
+    /* 2 */ -0.025em -0.03em 0.05em 0.025em inset rgba(5, 5, 5, 0.5),
+    /* 3 */ 0.25em 0.25em 0.2em 0 inset rgba(5, 5, 5, 0.5),
+    /* 4 */ 0 0 0.05em 0.5em inset rgba(255, 255, 255, 0.15),
+    /* 5 */ 0 0 0 0 inset rgba(255, 255, 255, 1),
+    /* 6 */ 0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    /* 7 */ -0.075em -0.12em 0.2em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.filterbutton .button-inner span {
+  position: relative;
+  z-index: 4;
+  font-family: "Inter", sans-serif;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0);
+  background-image: linear-gradient(
+    135deg,
+    rgba(25, 25, 25, 1),
+    rgba(75, 75, 75, 1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: transform 250ms ease;
+  display: block;
+  will-change: transform;
+  text-shadow: rgba(0, 0, 0, 0.1) 0 0 0.1em;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.filterbutton:hover .button-inner span {
+  transform: scale(0.975);
+}
+
+.filterbutton:active .button-inner {
+  transform: scale(0.975);
+}
+/*=================================*/
+
 /*==========================Footer====================*/    
 .footer {
-     background-color: rgb(0, 163, 109);
+     background-color: #d1d1c73d;
      display: flex;
      flex-direction: column;
      justify-content: space-evenly;
      align-items: center;
      width: 100%;
      height: 400px;
+     margin: 0;
     }
 
 
@@ -366,6 +526,28 @@ a:hover{
     #sidebarToggle:checked ~ .overlay-label{
         left:0;
     }
+    .list1,.list2,
+    .list3,.list4{
+        flex-direction: column-reverse;
+    }
+    .listimg{
+        width: 90%;
+        height: 38%;
+    }
+    .listxt{
+        width: 90%;
+        height: 15%;
+    }
+    .list1 .listimg,
+    .list3 .listimg {
+    box-shadow: 7px 30px 15px 1px rgba(0, 0, 0, 0.15);
+    }
+
+    .list2 .listimg,
+    .list4 .listimg {
+    box-shadow: 7px 30px 15px 1px rgba(0, 0, 0, 0.15);
+    }
+
 }
 /*Annimations*/
 @keyframes appear{
